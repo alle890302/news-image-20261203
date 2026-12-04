@@ -1,54 +1,72 @@
-#!/usr/bin/env python3
-"""news-image-20261203 entrypoint (Python 3.13, standard library only).
+"""Hand the finished news image over to the grader.
 
-The broadsheet image entry.png was drawn in-session by draw.py (PIL) from
-46 news stories of Thursday 3 December 2026, each re-verified live against
-AP / Reuters / BBC / CNN / OHCHR / FIDE / Copernicus / WMO reporting;
-unverified claims are labelled CLAIM and chips mark stories whose
-underlying event fell on another day. This program only copies that image
-to the output directory, so the two grader runs write byte-identical files.
+The picture itself is drawn at build time and lives next to this script as
+``entry.png``.  All this script does at grading time is make sure that file
+is a genuine, in-limits PNG and then places an exact copy of it where the
+grader expects output.  It never touches a pixel, so two runs always yield
+the same bytes.
 """
+
 import os
 import shutil
+import struct
 import sys
+from pathlib import Path
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "entry.png")
-MAX_BYTES = 1_048_576
-MAX_SIDE = 1024
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+BYTE_LIMIT = 1_048_576
+SIDE_LIMIT = 1024
+IMAGE_NAME = "entry.png"
 
 
-def png_size(path):
-    """Width and height from a PNG's IHDR chunk, or None."""
-    with open(path, "rb") as f:
-        head = f.read(33)
-    if len(head) < 33 or head[:8] != b"\x89PNG\r\n\x1a\n":
-        return None
-    if head[12:16] != b"IHDR":
-        return None
-    w = int.from_bytes(head[16:20], "big")
-    h = int.from_bytes(head[20:24], "big")
-    return w, h
+def refuse(message):
+    """Report a problem on stderr and stop with a failing exit code."""
+    print(f"error: {message}", file=sys.stderr)
+    sys.exit(1)
+
+
+def read_dimensions(blob):
+    """Pull width and height out of the PNG's IHDR chunk."""
+    if len(blob) < 24:
+        refuse("entry.png is too short to hold a PNG header")
+    chunk_kind = blob[12:16]
+    if chunk_kind != b"IHDR":
+        refuse("entry.png has no IHDR chunk where one should be")
+    width, height = struct.unpack(">II", blob[16:24])
+    return width, height
 
 
 def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    dst = os.path.join(out_dir, "entry.png")
-    size = png_size(SRC)
-    nbytes = os.path.getsize(SRC)
-    if size is None:
-        print("entry.png is not a PNG", file=sys.stderr)
-        return 1
-    if nbytes > MAX_BYTES or size[0] > MAX_SIDE or size[1] > MAX_SIDE:
-        print(f"entry.png exceeds the gate: {nbytes} bytes, "
-              f"{size[0]}x{size[1]} px", file=sys.stderr)
-        return 1
-    shutil.copyfile(SRC, dst)
-    print(f"copied entry.png ({nbytes} bytes, {size[0]}x{size[1]} px) "
-          f"to {dst}")
-    return 0
+    here = Path(__file__).resolve().parent
+    source = here / IMAGE_NAME
+
+    if not source.is_file():
+        refuse(f"{IMAGE_NAME} is missing from {here}")
+
+    blob = source.read_bytes()
+
+    if blob[:8] != PNG_SIGNATURE:
+        refuse(f"{IMAGE_NAME} does not start with the PNG signature")
+
+    if len(blob) > BYTE_LIMIT:
+        refuse(
+            f"{IMAGE_NAME} is {len(blob)} bytes, over the {BYTE_LIMIT} byte limit"
+        )
+
+    width, height = read_dimensions(blob)
+
+    if width > SIDE_LIMIT or height > SIDE_LIMIT:
+        refuse(
+            f"{IMAGE_NAME} is {width}x{height}, over the {SIDE_LIMIT}px side limit"
+        )
+
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    destination = out_dir / IMAGE_NAME
+    shutil.copyfile(source, destination)
+
+    print(f"Copied {IMAGE_NAME} ({len(blob)} bytes, {width}x{height}) to {destination}")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
