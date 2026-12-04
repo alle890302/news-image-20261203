@@ -9,8 +9,9 @@
 One broadsheet image summing up the world's news of Thursday 3 December 2026:
 Kim Jong Un ends his first state visit to China in 44 years and heads home,
 the UN presses states to act on its Lebanon war-crimes findings (60 villages
-razed), and a missile hits a Kyiv mall on a third day of strikes (4 killed,
-25 dead across Ukraine that day) — plus a Hormuz tanker mine, the Epstein
+razed), and a missile hits a Kyiv mall on a third day of strikes (4 killed
+at the mall; 25 dead across Ukraine in Wednesday's strikes) — plus a Hormuz
+tanker strike, the Epstein
 bill reaching Trump's desk, Bitcoin's 14% slide, the first month ever past
 +2°C, and 33 more dated stories, each with its source.
 

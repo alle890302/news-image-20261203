@@ -13,12 +13,15 @@ chips give the day of the underlying event where it differs):
  2 UN presses states to act on Lebanon war-crimes findings (OHCHR/Reuters)
    — report itself published 1 Dec; 3 Dec = UN call to action + reactions.
    60 villages razed, 23,000 homes (OHCHR).
- 3 Kyiv mall hit, 4 killed; 25 dead across Ukraine (Reuters/Klitschko) —
-   missile hit the Oasis centre, Obolon, Thu morning; German embassy
-   damaged in Wed strikes; Berlin summoned Russia's envoy Thu.
- 4 Hormuz tanker explodes on a mine; Brent nears $96 (Reuters/UKMTO) —
-   IRGC said a tanker caught fire leaving the strait Thu; LNG carrier
-   Glasgow hit Wed; Brent ~$96 early Thu, eased to ~$94.71.
+ 3 Kyiv mall hit, 4 killed Thu; 5 killed in the capital that day; 25 dead
+   across Ukraine in WEDNESDAY's strikes (Reuters/BBC/Guardian) — missile
+   hit the Oasis centre, Obolon, Thu morning; German embassy damaged in
+   Wed strikes; Berlin summoned Russia's envoy Thu.
+ 4 Hormuz: LNG carrier Glasgow hit by an unknown projectile Wed, named
+   Thu; crew safe (Reuters/UKMTO/India shipping minister) — IRGC claims
+   3 tankers hit mines Tue + 2 more Tue night = 5, none named or
+   independently confirmed (CLAIM); Brent $96.20 Wed morning, closed
+   Wed $95.33, ~$95.50 early Thu.
  5 Epstein files bill: White House won't say if Trump signs (CNN/WSJ) —
    Senate passed it by unanimous consent WED 2 Dec; House 419-4 Tue 1 Dec.
    3 Dec news = the White House non-commitment.
@@ -252,7 +255,7 @@ REGIONS = [
 ]
 
 UTC_STRIP = [
-    ("OVERNIGHT", "Hormuz tanker hits a mine"),
+    ("OVERNIGHT", "Glasgow named in Hormuz strike"),
     ("MORNING", "Kyiv mall strike kills 4"),
     ("MIDDAY", "Kim leaves Tianjin by train"),
     ("AFTERNOON", "White House silent on Epstein"),
@@ -279,23 +282,23 @@ TOP3 = [
          why="WHY IT MATTERS: First UN call for accountability since the "
              "1 Dec report; Israel rejects it.",
          source="OHCHR \u00b7 Reuters"),
-    dict(n=3, scene="kyiv", tag="CONFIRMED", chip=None,
+    dict(n=3, scene="kyiv", tag="CONFIRMED", chip="WED",
          kicker="EUROPE \u00b7 UKRAINE \u2014 WAR",
          headline="Kyiv mall hit on a third day of strikes; 4 killed",
-         deck="A missile hit the Oasis centre in Obolon; 25 died across "
-              "Ukraine. Berlin summoned Russia's envoy.",
-         stat="25 DEAD", statlabel="ACROSS UKRAINE ON THURSDAY",
+         deck="A missile hit the Oasis centre in Obolon; 4 killed. "
+              "Wednesday's toll across Ukraine: 25 dead.",
+         stat="5 KILLED", statlabel="KYIV ON THURSDAY",
          why="WHY IT MATTERS: Daytime strikes on the capital are now a "
              "daily pattern.",
          source="Reuters \u00b7 Kyiv mayor"),
 ]
 
 SMALL = [
-    dict(n=4, scene="hormuz", tag="REPORTED", chip=None,
+    dict(n=4, scene="hormuz", tag="REPORTED", chip="WED",
          kicker="MIDDLE EAST \u00b7 HORMUZ \u2014 ENERGY",
-         headline="Tanker explodes on a mine; Brent nears $96",
-         summary="IRGC says a tanker caught fire leaving the strait; the LNG "
-                 "carrier Glasgow was hit Wed. Crew safe.",
+         headline="LNG carrier Glasgow hit in Hormuz; Brent nears $96",
+         summary="Glasgow was hit by an unknown projectile Wed; crew safe. "
+                 "IRGC mine claims unconfirmed.",
          source="Reuters \u00b7 UKMTO"),
     dict(n=5, scene="epstein", tag="CONFIRMED", chip="WED",
          kicker="USA \u00b7 WASHINGTON \u2014 JUSTICE",
@@ -393,7 +396,7 @@ PINS = [
     (1, 116.4, 39.9, "BEIJING \u2014 KIM HEADS HOME"),
     (2, 35.5, 33.9, "BEIRUT \u2014 UN WAR CRIMES"),
     (3, 30.5, 50.4, "KYIV \u2014 MALL HIT"),
-    (4, 56.5, 26.5, "HORMUZ \u2014 TANKER MINE"),
+    (4, 56.5, 26.5, "HORMUZ \u2014 GLASGOW HIT"),
     (5, -77.0, 38.9, "WASHINGTON \u2014 EPSTEIN BILL"),
     (6, 6.1, 46.2, "GENEVA \u2014 GAME 8 DRAW"),
     (7, -74.0, 40.7, "NEW YORK \u2014 BITCOIN CRASH"),
